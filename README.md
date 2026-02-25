@@ -148,9 +148,22 @@ Output:
 - same library versions
 - same GPU type / CUDA / driver
 
-## Next improvements
+## Evaluation results
 
-- Add `requirements.txt` with pinned versions.
-- Add evaluation script (BLEU/ROUGE + legal factuality checks).
-- Add inference script for interactive QA with adapter loading.
-- Add experiment logging (W&B/MLflow) and checkpoint management.
+Model comparison was evaluated with `GPT-OSS-120B` as the judge on 998 benchmark samples:
+
+| Metric | Value |
+|---|---:|
+| Number of benchmark performance | 998 |
+| Number of CPO winning | 418 |
+| Number of non-CPO winning | 128 |
+| Number of similar performance | 452 |
+| CPO winning ratio (%) | 41.8838 |
+| non-CPO winning ratio (%) | 12.8257 |
+| Similar performance ratio (%) | 45.2906 |
+| CPO / non-CPO winning ratio (%) | 326.562 |
+
+Interpretation:
+- CPO wins 3.27x more often than non-CPO SFT (418 vs 128 wins).
+- This indicates clear quality gains from adding CPO on top of SFT.
+- A large tie rate (45.29%) suggests both models are similar on many easier or less discriminative samples.
